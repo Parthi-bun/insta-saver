@@ -8,7 +8,7 @@ Scroll it like reels, search it, and keep it even if the original disappears.
 
 Windows · macOS · Linux
 
-<img src="docs/feed.png" width="820" alt="The feed: a reel in the middle, pixel animals in the corner">
+<img src="docs/feed.png" width="820" alt="The feed, with a reel in the middle">
 </div>
 
 ## Install
@@ -40,7 +40,6 @@ in the background from when you log in to your computer, so new saves arrive on 
 - **Library:** a grid of everything, with search and filters.
 - **Checks on its own:** every 3 days by default. The slider goes from 30 minutes to 30 days.
 - **Delete and unsave:** remove something from your computer and, if you like, from Instagram too.
-- **Pixel animals:** pet them, pick them up, feed them, or turn on their radio for rain sounds.
 
 <img src="docs/library.png" width="820" alt="The library grid">
 
