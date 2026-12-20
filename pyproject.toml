@@ -1,0 +1,21 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "insta-saver"
+version = "1.0.0"
+description = "Keeps a copy of your Instagram saves on your own computer, in a scrollable viewer."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = ["Flask>=3.1,<4", "requests>=2.32,<3", "websocket-client>=1.8,<2"]
+
+[project.scripts]
+insta-saver = "insta_saver.__main__:main"
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["insta_saver"]

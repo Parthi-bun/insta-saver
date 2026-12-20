@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Browse your saved posts and reels on this computer.">
+  <title>Insta Saver</title>
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/static/manifest.webmanifest">
+  <link rel="stylesheet" href="/static/app.css">
+  <link rel="stylesheet" href="/static/pets.css">
+  <script src="/static/pets.js" defer></script>
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="i-feed" viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="4"/><path class="solid" d="m10 8 6 4-6 4z"/></symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.7" cy="10.7" r="6.7"/><path d="m16 16 4.5 4.5"/></symbol>
+      <symbol id="i-sync" viewBox="0 0 24 24"><path d="M20 9a8 8 0 0 0-14-4L3 8m0-5v5h5M4 15a8 8 0 0 0 14 4l3-3m0 5v-5h-5"/></symbol>
+      <symbol id="i-muted" viewBox="0 0 24 24"><path d="M11 4 6 8H3v8h3l5 4zM16 9l6 6m0-6-6 6"/></symbol>
+      <symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 4 6 8H3v8h3l5 4zM15 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+      <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 3h7v7m0-7L10 14M10 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-5"/></symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h5l3 4h6a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7h18"/></symbol>
+      <symbol id="i-link" viewBox="0 0 24 24"><path d="m9 15 6-6m-7 4-2 2a3.5 3.5 0 0 0 5 5l3-3a3.5 3.5 0 0 0 0-5m2-1 2-2a3.5 3.5 0 0 0-5-5L10 7a3.5 3.5 0 0 0 0 5"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 13a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2l1-13m-9 4v7m4-7v7"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path class="solid" d="m8 4 12 8-12 8z"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+      <symbol id="i-up" viewBox="0 0 24 24"><path d="m6 14 6-6 6 6"/></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 10 6 6 6-6"/></symbol>
+      <symbol id="i-left" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
+      <symbol id="i-right" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="i-fullscreen" viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></symbol>
+      <symbol id="i-stack" viewBox="0 0 24 24"><rect x="3" y="7" width="14" height="14" rx="3"/><path d="M7 3h11a3 3 0 0 1 3 3v11"/></symbol>
+      <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1"/><path d="m3 17 5-5 4 4 4-6 5 7"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+      <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.1"/></symbol>
+      <symbol id="i-exit" viewBox="0 0 24 24"><path d="M3 8h5V3m8 0v5h5M3 16h5v5m8 0v-5h5"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#main">Skip to collection</a>
+  <aside class="sidebar" aria-label="Insta Saver">
+    <a class="brand" href="#feed" aria-label="Insta Saver home">
+      <img src="/static/icon.svg" alt="" width="44" height="44">
+      <span>Insta Saver</span>
+    </a>
+    <nav class="navigation" aria-label="Main navigation">
+      <button class="nav-button" data-view="feed" aria-label="Feed" aria-current="page" title="Feed">
+        <svg class="icon" aria-hidden="true"><use href="#i-feed"/></svg><span>Feed</span>
+      </button>
+      <button class="nav-button" data-view="library" aria-label="Library" title="Library">
+        <svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg><span>Library</span>
+      </button>
+      <button class="nav-button" id="nav-search" aria-label="Search" aria-keyshortcuts="/" title="Search (/)">
+        <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span>Search</span><kbd>/</kbd>
+      </button>
+      <button class="nav-button" id="sync-toggle" aria-label="Sync status" aria-controls="sync-card" aria-expanded="false">
+        <svg class="icon" aria-hidden="true"><use href="#i-sync"/></svg><span>Sync</span><i class="status-dot"></i>
+      </button>
+    </nav>
+    <section class="sync-card" id="sync-card" aria-label="Library sync status">
+      <div class="cassette">
+        <div class="sync-heading" role="status"><i class="status-dot"></i><span id="sync-title">Connecting…</span></div>
+        <svg class="tape" viewBox="0 0 224 62" aria-hidden="true">
+          <defs>
+            <g id="spool">
+              <circle r="17" fill="#0c0d10" stroke="#4b4e59"/>
+              <circle r="13" fill="#efddbf"/>
+              <circle r="8" fill="#0c0d10"/>
+              <path d="M0-9v4M0 5v4M-7.8-4.5l3.5 2m8.6 5 3.5 2M-7.8 4.5l3.5-2m8.6-5 3.5-2" stroke="#efddbf" stroke-width="3.5"/>
+            </g>
+          </defs>
+          <path fill="#dfa06c" d="M0 16h224v9H0z"/>
+          <path fill="#b96e5e" d="M0 25h224v9H0z"/>
+          <path fill="#80917d" d="M0 34h224v9H0z"/>
+          <rect x="38" y="5" width="148" height="49" rx="24.5" fill="#1a1b20" stroke="#efe4d3" stroke-width="3"/>
+          <rect x="42" y="9" width="140" height="41" rx="20.5" fill="#060608"/>
+          <path fill="#7d8ba6" d="M88 19h48q-6 10.5 0 21H88q6-10.5 0-21"/>
+          <path stroke="#1a1b20" stroke-width="1.5" d="M98 19v6m7-6v4m7-4v8m7-8v4m7-4v6"/>
+          <g transform="translate(63 29.5)"><use class="reel" href="#spool"/></g>
+          <g transform="translate(161 29.5)"><use class="reel" href="#spool"/></g>
+        </svg>
+      </div>
+      <p id="sync-detail" hidden></p>
+      <div class="sync-meta"><span id="saved-total">— saved</span></div>
+      <div id="interval-settings" hidden>
+        <p id="interval-note" hidden>Frequent checks make it more likely Instagram limits your account.</p>
+        <div class="interval-label">
+          <label for="sync-interval">Check Instagram every</label>
+          <span id="interval-value"></span>
+        </div>
+        <div class="tuner">
+          <div id="interval-ticks" aria-hidden="true"></div>
+          <input id="sync-interval" type="range" min="0" max="0" step="1" value="0" aria-describedby="next-check">
+        </div>
+        <p id="next-check"></p>
+      </div>
+      <button id="sync-button" class="sync-button" aria-label="Sync now">
+        <svg class="icon" aria-hidden="true"><use href="#i-sync"/></svg><span>Sync now</span>
+      </button>
+    </section>
+  </aside>
+
+  <main id="main" class="main" tabindex="-1">
+    <div id="status-banner" role="status" hidden>
+      <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg><span id="banner-message"></span>
+      <button id="banner-login" class="text-button" aria-label="Login help" hidden>Login help</button>
+      <button id="dismiss-banner" class="icon-button" aria-label="Dismiss status message"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <header id="library-header" hidden>
+      <div class="heading-row">
+        <h1>Library</h1><span id="result-count" aria-live="polite"></span>
+      </div>
+      <div class="filter-group" role="group" aria-label="Filter saved items">
+        <button data-kind="all" aria-label="All" aria-pressed="true">All</button>
+        <button data-kind="reels" aria-label="Reels" aria-pressed="false">Reels</button>
+        <button data-kind="photos" aria-label="Photos" aria-pressed="false">Photos</button>
+      </div>
+      <div class="search-box" role="search">
+        <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="search-input" type="search" placeholder="Search your saves" aria-label="Search captions, usernames and names" autocomplete="off" maxlength="500">
+        <kbd>/</kbd>
+        <button id="clear-search" class="icon-button" aria-label="Clear search" hidden><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
+    </header>
+    <div id="feed-filter" hidden>
+      <button id="edit-filter" aria-label="Edit search and filters">
+        <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><span></span>
+      </button>
+      <button id="reset-filter" class="icon-button" aria-label="Clear search and filters"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div id="content" aria-busy="true">
+      <section id="skeletons" aria-label="Loading saved items">
+        <div class="feed-card"><div class="media-frame shimmer">
+          <div class="action-rail"><i class="shimmer"></i><i class="shimmer"></i><i class="shimmer"></i><i class="shimmer"></i><i class="shimmer delete-save"></i></div>
+        </div></div>
+        <div class="library-grid" hidden></div>
+      </section>
+      <section id="empty-state" aria-live="polite" hidden></section>
+      <section id="feed" aria-label="Saved posts feed" tabindex="0" hidden></section>
+      <div id="feed-nav" hidden>
+        <button class="icon-button" id="previous" aria-label="Previous post" aria-keyshortcuts="ArrowUp k" title="Previous post (↑)">
+          <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg>
+        </button>
+        <span id="position"></span>
+        <button class="icon-button" id="next" aria-label="Next post" aria-keyshortcuts="ArrowDown j" title="Next post (↓)">
+          <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg>
+        </button>
+      </div>
+      <section id="library" aria-label="Saved posts library" tabindex="0" hidden>
+        <div id="library-grid" class="library-grid"></div>
+        <div id="grid-sentinel"></div>
+      </section>
+      <button id="retry-page" class="floating" aria-label="Retry loading more saves" hidden>Load more saves</button>
+      <button id="new-saves" class="floating" aria-label="Show new saves" hidden><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg><span></span></button>
+    </div>
+  </main>
+
+  <template id="post">
+    <article class="feed-card">
+      <div class="media-frame">
+        <div class="media-shell">
+          <div class="media-stage"></div>
+          <div class="media-top">
+            <span class="type-label"></span>
+            <button class="icon-button full-mute" aria-label="Unmute"><svg class="icon" aria-hidden="true"><use href="#i-muted"/></svg></button>
+            <button class="icon-button fullscreen" aria-label="Enter fullscreen" title="Fullscreen (F)" aria-keyshortcuts="f">
+              <svg class="icon" aria-hidden="true"><use href="#i-fullscreen"/></svg>
+            </button>
+          </div>
+          <div class="carousel" hidden>
+            <button class="icon-button carousel-prev" aria-label="Previous slide"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></button>
+            <button class="icon-button carousel-next" aria-label="Next slide"><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
+            <div class="carousel-dots" role="group" aria-label="Choose a slide"></div>
+          </div>
+          <div class="post-overlay">
+            <div class="post-author">
+              <span class="avatar" aria-hidden="true"></span>
+              <div class="author-names"><strong class="username"></strong><span class="full-name"></span></div>
+            </div>
+            <div class="caption-row">
+              <p class="caption"></p>
+              <button class="caption-more" aria-label="Show full caption" aria-expanded="false" hidden>more</button>
+            </div>
+            <time class="post-date"></time>
+          </div>
+          <span class="play-flash" aria-hidden="true"></span>
+          <input type="range" class="video-progress" aria-label="Seek video" min="0" max="1000" value="0" hidden>
+        </div>
+        <div class="action-rail" role="group" aria-label="Post actions">
+          <button class="icon-button mute" aria-label="Unmute" aria-keyshortcuts="m"><svg class="icon" aria-hidden="true"><use href="#i-muted"/></svg></button>
+          <a class="icon-button external" aria-label="Open on Instagram" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-external"/></svg></a>
+          <button class="icon-button reveal" aria-label="Show in folder"><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg></button>
+          <button class="icon-button copy" aria-label="Copy link"><svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button>
+          <button class="icon-button delete-save" aria-label="Delete this save" aria-keyshortcuts="Delete Backspace"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg></button>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <template id="login-card">
+    <div class="state-card">
+      <img src="/static/icon.svg" width="50" height="50" alt="">
+      <h2>Connect your library</h2>
+      <p>Log in on Instagram's own page, in a separate window. Insta Saver never sees your password.</p>
+      <p class="state-message" hidden></p>
+      <button class="primary-button start-login">Log in to Instagram</button>
+      <details>
+        <summary>Use a session ID instead</summary>
+        <form class="session-form" autocomplete="off">
+          <label>Instagram session ID
+            <input type="password" required autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste your session ID">
+          </label>
+          <button class="primary-button" type="submit" aria-label="Connect session">Connect session</button>
+          <div class="session-result" role="status"></div>
+        </form>
+      </details>
+    </div>
+  </template>
+
+  <dialog id="login-dialog" aria-label="Login help">
+    <button id="close-login" class="icon-button" aria-label="Close login help"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    <div id="login-content"></div>
+  </dialog>
+  <dialog id="delete-dialog" class="state-card" aria-labelledby="delete-title" aria-describedby="delete-help">
+    <h2 id="delete-title" tabindex="-1">Delete this save?</h2>
+    <div class="post-author">
+      <div class="delete-thumb"></div>
+      <div class="author-names"><strong class="username"></strong><span class="delete-caption"></span></div>
+    </div>
+    <label><input type="checkbox" id="delete-unsave" checked>Also unsave it on Instagram</label>
+    <p id="delete-help">The downloaded files will be permanently deleted from this computer.<span hidden> It stays in your Instagram Saved, and Insta Saver won't download it again.</span></p>
+    <p id="delete-error" role="alert" hidden></p>
+    <div class="delete-actions">
+      <button class="sync-button" id="delete-cancel" autofocus>Cancel</button>
+      <button class="sync-button" id="delete-local" hidden>Delete from this computer only</button>
+      <button class="primary-button" id="delete-confirm"><svg class="icon" aria-hidden="true"><use href="#i-sync"/></svg>Delete</button>
+    </div>
+  </dialog>
+  <div id="toast-region" aria-live="polite" aria-atomic="false"></div>
+  <noscript>Enable JavaScript to browse your local Insta Saver library.</noscript>
+</body>
+</html>

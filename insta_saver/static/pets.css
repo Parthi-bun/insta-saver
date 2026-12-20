@@ -1,0 +1,118 @@
+.saver-pets {
+  position: fixed;
+  z-index: 12;
+  right: 16px;
+  bottom: 0;
+  width: min(260px, 22vw);
+  height: 180px;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.saver-pets [hidden],
+.saver-pets[hidden] { display: none !important; }
+
+.saver-pets .pets-stage {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+}
+
+.saver-pets canvas {
+  display: block;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+
+.saver-pets :is(.pets-ledge, .pets-sprite, .pets-effects) {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+}
+
+.saver-pets button {
+  position: absolute;
+  bottom: 0;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  appearance: none;
+  overflow: visible;
+  pointer-events: auto;
+  transition: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.saver-pets button:focus-visible {
+  outline: 2px solid #efe4d3;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px #1a1a1f;
+}
+
+.saver-pets .pets-animal { touch-action: none; cursor: grab; }
+.saver-pets .pets-animal:active { cursor: grabbing; }
+.saver-pets .pets-animal:hover canvas { filter: brightness(1.08); }
+.saver-pets .pets-front { z-index: 1; }
+.saver-pets .pets-effects { z-index: 2; }
+.saver-pets .pets-held { z-index: 3; }
+
+.saver-pets .pets-hide,
+.saver-pets .pets-paw {
+  right: 0;
+  width: 28px;
+  height: 26px;
+  background: #1a1a1f;
+}
+
+.saver-pets .pets-hide {
+  z-index: 4;
+  bottom: auto;
+  top: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.saver-pets .pets-paw {
+  width: 32px;
+  height: 28px;
+  border-radius: 5px 5px 0 0;
+  border-top: 2px solid #475169;
+}
+
+.saver-pets .pets-paw:focus-visible { outline-offset: -3px; }
+
+.saver-pets :is(.pets-hide, .pets-paw):hover { background: #343b51; }
+
+.saver-pets:is(.pets-near, :hover, :focus-within) .pets-hide {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+:root[data-view="library"] .saver-pets:not(.pets-near, :hover, :focus-within)
+  .pets-stage:not(.pets-carrying) {
+  transform: translateY(var(--pets-peek));
+}
+
+:root[data-view="library"] .saver-pets:not(.pets-near, :hover, :focus-within)
+  .pets-stage:not(.pets-carrying) .pets-effects {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .saver-pets .pets-stage { transition: transform .16s ease-out; }
+  .saver-pets .pets-stage.pets-carrying { transition: none; }
+  .saver-pets .pets-hide { transition: opacity .15s; }
+}
+
+@media (any-pointer: coarse), (hover: none) {
+  .saver-pets .pets-hide { opacity: 1; pointer-events: auto; }
+}
+
+@media (width < 961px) {
+  .saver-pets { display: none; }
+}
