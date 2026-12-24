@@ -1213,6 +1213,28 @@
     $('#sync-toggle').setAttribute('aria-expanded', open);
   }
 
+  // Hiding the sidebar. Windows too small for one keep their bottom tabs and ignore this.
+  const roomForSidebar = matchMedia('(min-width: 800px)');
+  const page = document.documentElement;
+  try { page.classList.toggle('sidebar-hidden', localStorage.getItem('insta-saver.sidebar') === 'hidden'); }
+  catch { /* Start with it showing. */ }
+
+  function toggleSidebar(event) {
+    const active = document.activeElement;
+    const hidden = page.classList.toggle('sidebar-hidden');
+    try { localStorage.setItem('insta-saver.sidebar', hidden ? 'hidden' : 'shown'); } catch { /* Use memory only. */ }
+    setSyncPanel(false);
+    if (!feed.hidden) positionFeed(state.index);
+    emit('layout');
+    // A mouse click hands the keys back to the reels. From the keyboard, focus only moves if it
+    // was on something that just disappeared, to the button that undoes this.
+    if (event.type === 'click' && event.detail > 0) (feed.hidden ? $('#main') : feed).focus({ preventScroll: true });
+    else if (active.closest('.sidebar, #show-sidebar')) {
+      $(hidden ? '#show-sidebar' : '#hide-sidebar').focus({ preventScroll: true });
+    }
+  }
+  $('#hide-sidebar').onclick = $('#show-sidebar').onclick = toggleSidebar;
+
   $('#sync-button').onclick = syncNow;
   $('#sync-toggle').onclick = () => setSyncPanel(!$('#sync-card').classList.contains('open'));
   document.addEventListener('pointerdown', event => {
@@ -1312,6 +1334,11 @@
     if (key === '/') {
       event.preventDefault();
       openSearch();
+      return;
+    }
+    if (key === 'b' && roomForSidebar.matches && !document.fullscreenElement) {
+      event.preventDefault();
+      if (!event.repeat) toggleSidebar(event);
       return;
     }
     if (feed.hidden) return;

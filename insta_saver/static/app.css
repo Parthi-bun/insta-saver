@@ -91,6 +91,10 @@ kbd {
   font-size: 23px; font-weight: 600; letter-spacing: -.7px; white-space: nowrap;
 }
 .brand img { border-radius: 23%; box-shadow: var(--shadow); }
+.sidebar-top { flex: none; display: flex; align-items: flex-start; justify-content: space-between; }
+#hide-sidebar { margin-top: 4px; color: var(--muted); }
+#hide-sidebar:hover { color: var(--text); }
+#show-sidebar { display: none; }
 .navigation { flex: none; display: flex; flex-direction: column; gap: 6px; padding-bottom: 28px; }
 .nav-button {
   position: relative; display: flex; align-items: center; gap: 14px; padding: 0 16px;
@@ -517,7 +521,9 @@ dialog::backdrop { background: #000000c9; }
 @media (max-width: 1100px) {
   :root { --sidebar: 74px; }
   .sidebar { align-items: center; padding: 24px 10px; overflow: visible; }
-  .brand { margin: 0 0 36px; }
+  .sidebar-top { flex-direction: column; align-items: center; }
+  .brand { margin: 0 0 8px; }
+  #hide-sidebar { margin: 0 0 16px; }
   .brand span, .nav-button span, .nav-button kbd { display: none; }
   .navigation { flex: 1; padding: 0; width: 100%; }
   .nav-button { justify-content: center; padding: 0; }
@@ -539,7 +545,7 @@ dialog::backdrop { background: #000000c9; }
     inset: auto 0 0; width: 100%; height: var(--tabs); padding: 0 8px env(safe-area-inset-bottom);
     border: 0; border-top: 1px solid var(--line);
   }
-  .brand { display: none; }
+  .sidebar-top { display: none; }
   .navigation { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; max-width: 520px; }
   .nav-button { flex-direction: column; gap: 4px; font-size: 12px; height: 100%; }
   .nav-button span { display: block; }
@@ -596,6 +602,9 @@ dialog::backdrop { background: #000000c9; }
   #library-header { padding-block: 10px; row-gap: 8px; }
   .feed-card { padding-block: 6px; }
 }
+@media (min-width: 1101px) and (max-height: 580px) {
+  #hide-sidebar { margin-top: 20px; }
+}
 @container (height < 510px) {
   .media-frame { --w: min(100cqw, 80cqh); aspect-ratio: 4 / 5; }
   .post-overlay { --fade: 40px; padding: 44px 12px 18px; }
@@ -633,6 +642,18 @@ dialog::backdrop { background: #000000c9; }
     :root:not(:fullscreen) .media-shell .carousel-next { right: 45px; }
     :root:not(:fullscreen) .media-shell .post-overlay { padding: 24px 44px 14px 10px; }
   }
+}
+/* With the sidebar hidden the feed is as wide as the window, so reels sit in its exact centre.
+   Small windows have tabs along the bottom instead, which always stay. */
+@media (min-width: 800px) {
+  :root.sidebar-hidden { --sidebar: 0px; --gutter: max(76px, 4vw); }
+  .sidebar-hidden .sidebar { display: none; }
+  .sidebar-hidden #status-banner { padding-left: 76px; }
+  :root.sidebar-hidden:not(:fullscreen) #show-sidebar {
+    position: fixed; z-index: 11; top: 16px; left: 16px; display: inline-grid; width: 42px; height: 42px;
+    color: var(--muted); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--rim);
+  }
+  :root.sidebar-hidden #show-sidebar:hover { color: var(--accent); background: var(--hover); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }

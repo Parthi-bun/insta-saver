@@ -887,6 +887,7 @@
   }
 
   window.addEventListener('resize', refresh);
+  document.addEventListener('saver:layout', refresh);
   document.addEventListener('fullscreenchange', refresh);
   document.addEventListener('visibilitychange', refresh);
   window.saverPets = { tuck: () => setTucked(true), untuck: () => setTucked(false) };

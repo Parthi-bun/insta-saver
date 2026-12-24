@@ -48,6 +48,7 @@ in the background from when you log in to your computer, so new saves arrive on 
 | <kbd>↑</kbd> <kbd>↓</kbd> or <kbd>J</kbd> <kbd>K</kbd> | Move between saves |
 | <kbd>Space</kbd> | Play or pause |
 | <kbd>M</kbd> · <kbd>F</kbd> · <kbd>/</kbd> | Mute · fullscreen · search |
+| <kbd>B</kbd> | Hide or show the sidebar |
 | <kbd>Delete</kbd> | Delete this save |
 
 ## Please read first
