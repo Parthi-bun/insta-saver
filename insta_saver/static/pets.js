@@ -348,15 +348,15 @@
     const columns = content.clientWidth - 296;
     const rows = content.clientHeight - (viewportHeight <= 580 ? 12 : 2 * clamp(.027 * viewportHeight, 14, 30));
     const reel = Math.min(columns, rows * (rows < 510 ? .8 : .5625), 550);
-    const photo = Math.min(columns - (viewportWidth < 1400 ? 80 : 252), rows * .8, 650);
-    return Math.floor(content.clientWidth / 2 - 16 - Math.max(reel / 2 + 66, photo / 2));
+    const photo = Math.min(columns - (viewportWidth < 1400 ? 112 : 284), rows * .8, 650);
+    // 16px clear on both sides: the sidebar on the left, the reel on the right.
+    return Math.floor(content.clientWidth / 2 - 32 - Math.max(reel, photo) / 2);
   }
 
   function layout() {
     const available = Math.min(260, room);
     scale = available >= 258 ? 3 : 2;
     width = Math.floor(available / scale);
-    left = viewportWidth - 16 - width * scale;
     top = viewportHeight - height * scale;
     stage.style.width = width * scale + 'px';
     stage.style.height = height * scale + 'px';
@@ -860,6 +860,8 @@
     viewportWidth = window.innerWidth;
     viewportHeight = window.innerHeight;
     if (!document.fullscreenElement) room = roomBesideFeed();
+    left = Math.round(document.querySelector('#content')?.getBoundingClientRect().left || 0) + 16;
+    scene.style.left = left + 'px';
     scene.hidden = room < 172 || !!document.fullscreenElement;
     stage.hidden = tucked;
     showButton.hidden = !tucked;

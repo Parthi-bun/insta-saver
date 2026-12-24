@@ -1249,6 +1249,7 @@
   const page = document.documentElement;
   try { page.classList.toggle('sidebar-hidden', localStorage.getItem('insta-saver.sidebar') === 'hidden'); }
   catch { /* Start with it showing. */ }
+  emit('layout');
 
   function toggleSidebar(event) {
     const active = document.activeElement;

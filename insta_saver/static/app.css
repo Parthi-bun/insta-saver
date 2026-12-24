@@ -86,6 +86,7 @@ kbd {
   width: var(--sidebar); padding: 30px 18px 20px; border-right: 1px solid var(--line);
   background: var(--sidebar-bg); overflow-y: auto; scrollbar-width: thin; overscroll-behavior: contain;
 }
+.sidebar:has(.sync-card.open) { z-index: 13; }
 .brand {
   display: flex; flex: none; gap: 12px; align-items: center; margin: 0 8px 36px; width: fit-content;
   font-size: 23px; font-weight: 600; letter-spacing: -.7px; white-space: nowrap;
@@ -286,12 +287,11 @@ kbd {
   box-shadow: var(--rim), 0 3px 9px #0000002b;
 }
 /* Reels and photos stay centred whether or not the pixel animals are out; pets.js sizes the
-   animals to the space beside a reel. Photos are wider, so their buttons always sit higher. */
+   animals to the space left of a reel. Photos are wider, so they leave a little room for them. */
 @media (min-width: 961px) and (min-height: 560px) {
-  .media-frame.photo { --w: min(100cqw - 80px, 80cqh, 650px); }
-  .media-frame.photo .action-rail { bottom: 176px; }
+  .media-frame.photo { --w: min(100cqw - 112px, 80cqh, 650px); }
 }
-@media (min-width: 1400px) { .media-frame.photo { --w: min(100cqw - 252px, 80cqh, 650px); } }
+@media (min-width: 1400px) { .media-frame.photo { --w: min(100cqw - 284px, 80cqh, 650px); } }
 .action-rail .icon-button { position: relative; }
 .action-rail .icon-button:hover:not(:disabled), #feed-nav .icon-button:hover:not(:disabled) {
   color: var(--accent); background-color: var(--hover); border-color: var(--control-border);

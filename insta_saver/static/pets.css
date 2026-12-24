@@ -1,7 +1,7 @@
 .saver-pets {
   position: fixed;
   z-index: 12;
-  right: 16px;
+  left: 16px;
   bottom: 0;
   width: min(260px, 22vw);
   height: 180px;
@@ -15,7 +15,7 @@
 
 .saver-pets .pets-stage {
   position: absolute;
-  right: 0;
+  left: 0;
   bottom: 0;
 }
 
@@ -63,13 +63,13 @@
 
 .saver-pets .pets-hide,
 .saver-pets .pets-paw {
-  right: 0;
   width: 28px;
   height: 26px;
   background: #1a1a1f;
 }
 
 .saver-pets .pets-hide {
+  right: 0;
   z-index: 4;
   bottom: auto;
   top: 0;
@@ -78,6 +78,7 @@
 }
 
 .saver-pets .pets-paw {
+  left: 0;
   width: 32px;
   height: 28px;
   border-radius: 5px 5px 0 0;
