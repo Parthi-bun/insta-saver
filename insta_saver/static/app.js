@@ -461,7 +461,10 @@
 
   function selectRecord(index) {
     const previous = state.records[state.index];
-    if (previous && previous.index !== index) previous.held = false;
+    if (previous && previous.index !== index) {
+      previous.held = false;
+      hideDetails();
+    }
     state.index = index;
     if (previous && previous.index !== index) emit('step', { direction: Math.sign(index - previous.index) });
     const near = state.records.slice(Math.max(0, index - 2), index + 3);
@@ -835,6 +838,37 @@
     document.addEventListener(type, () => { if (document.fullscreenElement) wakeControls(); }, { passive: true });
   }
   document.addEventListener('visibilitychange', syncPlayback);
+
+  // Who posted it and the caption show only while the pointer moves over the reel.
+  let detailsCard = null;
+  let detailsTimer;
+  let lastPointer = '';
+  function hideDetails() {
+    clearTimeout(detailsTimer);
+    detailsCard?.classList.remove('details');
+    detailsCard = null;
+  }
+  function showDetails(event) {
+    // Browsers can report a move when the page scrolls under a still pointer.
+    const pointer = event.screenX + ',' + event.screenY;
+    if (event.type === 'pointermove' && pointer === lastPointer) return;
+    lastPointer = pointer;
+    const card = event.target.closest('.media-shell')?.closest('.feed-card');
+    if (card !== detailsCard) hideDetails();
+    if (!card) return;
+    detailsCard = card;
+    card.classList.add('details');
+    clearTimeout(detailsTimer);
+    detailsTimer = setTimeout(() => {
+      // A caption opened with "more" stays while the pointer rests on the reel.
+      if (!$('.caption.expanded', card)) hideDetails();
+    }, event.pointerType === 'touch' ? 3000 : 1500);
+  }
+  feed.addEventListener('pointermove', showDetails, { passive: true });
+  feed.addEventListener('pointerdown', showDetails, { passive: true });
+  feed.addEventListener('pointerleave', event => {
+    if (event.pointerType !== 'touch') hideDetails();  // lifting a finger also counts as leaving
+  });
 
   // Delete and optionally unsave
   const cancelDelete = $('#delete-cancel');
