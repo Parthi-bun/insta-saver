@@ -113,6 +113,19 @@
   let listRequest = null;
   let deleteTarget = null;
 
+  // Reloading the page returns to the reel being watched. This lasts as long as the tab,
+  // so opening the app afresh still starts with the newest save.
+  let place = null;
+  try { place = JSON.parse(sessionStorage.getItem('insta-saver.place')); } catch { /* Start at the top. */ }
+
+  function rememberPlace() {
+    const id = state.records[state.index]?.item.id;
+    try {
+      if (state.index && id) sessionStorage.setItem('insta-saver.place', JSON.stringify({ id, index: state.index }));
+      else sessionStorage.removeItem('insta-saver.place');
+    } catch { /* The next reload starts at the top. */ }
+  }
+
   function makeRecord(item) {
     const card = element('article', 'feed-card');
     card.setAttribute('aria-label', typeNames[item.kind] + ' by @' + item.username);
@@ -186,7 +199,18 @@
     });
     const pending = state.pending;
     try {
+      const back = reset && !state.query && state.kind === 'all' ? place : null;
+      if (back) params.set('limit', 100);
       const page = await request('/api/items?' + params, { signal: task.signal });
+      // Newer saves may have pushed the reel further down, so look a little past where it was.
+      while (back && page.has_more && page.items.length < back.index + 200 &&
+          !page.items.some(item => item.id === back.id)) {
+        params.set('offset', page.items.length);
+        const next = await request('/api/items?' + params, { signal: task.signal });
+        if (!next.items.length) break;
+        page.items.push(...next.items);
+        page.has_more = next.has_more;
+      }
       if (task.signal.aborted) return;
       // A sync can complete while the user is scrolling or changing filters.
       if (mode === 'auto' && !atTop()) return;
@@ -200,6 +224,12 @@
         state.pending = Math.max(0, state.pending - pending);
       }
       addRecords(page.items, prepend);
+      if (reset) {
+        const found = back ? state.records.findIndex(record => record.item.id === back.id) : 0;
+        // If it has been deleted, stay in the same spot.
+        state.index = found < 0 ? Math.max(0, Math.min(back.index, state.records.length - 1)) : found;
+        place = null;
+      }
       state.total = page.total;
       state.offset = prepend ? state.records.length : state.offset + page.items.length;
       state.more = prepend ? state.offset < page.total : page.has_more && page.items.length > 0;
@@ -443,6 +473,7 @@
       record.card.inert = record.index !== index;
     }
     updatePosition();
+    rememberPlace();
     syncPlayback();
     maybeLoadMore();
   }
